@@ -5,5 +5,5 @@ Comment=Converte Markdown in bozza WordPress
 Exec=/usr/bin/python3 /home/matteo/Documenti/progetti/vg/md2wp/pubblica-gui.py
 Path=/home/matteo/Documenti/progetti/vg/md2wp
 Terminal=false
-Icon=text-x-generic
+Icon=/home/matteo/Documenti/progetti/vg/md2wp/icona.svg
 Categories=Utility;

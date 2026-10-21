@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#21759b"/>
+  <text x="128" y="110" font-family="DejaVu Sans, sans-serif" font-size="84" font-weight="bold" fill="#fff" text-anchor="middle">MD</text>
+  <path d="M96 138h64M140 120l20 18-20 18" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="128" y="226" font-family="DejaVu Sans, sans-serif" font-size="84" font-weight="bold" fill="#fff" text-anchor="middle">WP</text>
+</svg>
