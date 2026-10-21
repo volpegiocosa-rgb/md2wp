@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Markdown → WordPress
+Comment=Converte Markdown in bozza WordPress
+Exec=/usr/bin/python3 /home/matteo/Documenti/progetti/vg/md2wp/pubblica-gui.py
+Path=/home/matteo/Documenti/progetti/vg/md2wp
+Terminal=false
+Icon=text-x-generic
+Categories=Utility;
