@@ -6,7 +6,6 @@ import importlib.util
 import os
 import sys
 import threading
-import webbrowser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # bs4 non è installato nel python di sistema: lo si prende (in coda al path) dal .venv del progetto.
@@ -248,7 +247,6 @@ class App(Gtk.Window):
             if err:
                 return self.set_status(f"Errore: {err}")
             self.set_status(f"Bozza creata (id {res['id']}): {res['edit_url']}")
-            webbrowser.open(res["edit_url"])
 
         self.run_bg(lambda: pubwp.wp_create_draft_post(title, content), done)
 
