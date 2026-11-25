@@ -25,6 +25,8 @@ pubwp.load_env_file(os.path.join(HERE, ".env"))
 FIELDS = [("autori", "Autori"), ("editore", "Editore"), ("giocatori", "Giocatori"),
           ("eta", "Età"), ("durata", "Durata"), ("costo", "Costo")]
 
+DISCLAIMER = '<!-- wp:block {"ref":23329} /-->'  # pattern sincronizzato "Disclaimer Onesta"
+
 
 class App(Gtk.Window):
     def __init__(self):
@@ -47,7 +49,8 @@ class App(Gtk.Window):
         self.use_bgg = Gtk.CheckButton(label="Cerca su BoardGameGeek", active=True)
         self.use_price = Gtk.CheckButton(label="Cerca prezzo nei negozi", active=True)
         self.confirm = Gtk.CheckButton(label="Chiedi conferma prima di pubblicare", active=True)
-        for w in (self.use_bgg, self.use_price, self.confirm):
+        self.use_disclaimer = Gtk.CheckButton(label="Disclaimer onesta")
+        for w in (self.use_bgg, self.use_price, self.confirm, self.use_disclaimer):
             opts.pack_start(w, False, False, 0)
 
         self.input_tv = self._textview(box, "Incolla qui il Markdown", editable=True)
@@ -57,7 +60,8 @@ class App(Gtk.Window):
         box.pack_start(bar, False, False, 0)
         self.btns = []
         for label, cb in (("Cerca dati gioco", self.on_search), ("Converti", self.on_convert),
-                          ("Copia output", self.on_copy), ("Salva output", self.on_save),
+                          ("Copia output", self.on_copy), ("Copia review", self.on_copy_review),
+                          ("Salva output", self.on_save),
                           ("Crea bozza su WordPress", self.on_publish)):
             b = Gtk.Button(label=label)
             b.connect("clicked", cb)
@@ -181,6 +185,12 @@ class App(Gtk.Window):
             self.set_status("Incolla prima il Markdown.")
             return None
         out = pubwp.convert_document(md, pubwp.DEFAULT_TEMPLATE, self.fields())
+        if self.use_disclaimer.get_active():
+            i = out.find("<!-- wp:post-date")
+            if i < 0:
+                self.set_status("Blocco post-date non trovato: disclaimer non inserito.")
+            else:
+                out = out[:i] + DISCLAIMER + "\n\n" + out[i:]
         self.output_tv.get_buffer().set_text(out)
         return out
 
@@ -192,6 +202,13 @@ class App(Gtk.Window):
         text = self._text(self.output_tv)
         Gtk.Clipboard.get(Gdk_CLIPBOARD()).set_text(text, -1)
         self.set_status("Output copiato negli appunti.")
+
+    def on_copy_review(self, _):
+        """Attiva il disclaimer (resta nella pipeline: Converti, Salva, bozza), riconverte e copia."""
+        self.use_disclaimer.set_active(True)
+        if self.convert():
+            Gtk.Clipboard.get(Gdk_CLIPBOARD()).set_text(self._text(self.output_tv), -1)
+            self.set_status("Output con Disclaimer Onesta copiato negli appunti.")
 
     def on_save(self, _):
         text = self._text(self.output_tv)

@@ -345,7 +345,7 @@
 <p>[mi_piace]</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-date {"textAlign":"right"} /-->
+<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}},"style":{"typography":{"textAlign":"right"}}} /-->
 <!-- fino a qui --></textarea>
             </div>
         </div>
@@ -362,6 +362,8 @@
                 <button id="convertBtn">Converti</button>
                 <button id="downloadBtn" class="download-btn" disabled>Scarica TXT</button>
                 <button id="copyBtn" disabled>Copia negli Appunti</button>
+                <button id="copyReviewBtn">Copia review</button>
+                <label><input type="checkbox" id="useDisclaimer"> Disclaimer onesta</label>
                 <button id="clearBtn">Pulisci Tutto</button>
             </div>
             <div class="status" id="statusMessage"></div>
@@ -382,6 +384,9 @@
             const convertBtn = document.getElementById('convertBtn');
             const downloadBtn = document.getElementById('downloadBtn');
             const copyBtn = document.getElementById('copyBtn');
+            const copyReviewBtn = document.getElementById('copyReviewBtn');
+            const useDisclaimer = document.getElementById('useDisclaimer');
+            const DISCLAIMER = '<!-- wp:block {"ref":23329} /-->'; // pattern sincronizzato "Disclaimer Onesta"
             const clearBtn = document.getElementById('clearBtn');
             const mdFile = document.getElementById('mdFile');
             const statusMessage = document.getElementById('statusMessage');
@@ -784,6 +789,12 @@
                         // Pulizia newline
                         finalWp = finalWp.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
+                        if (useDisclaimer.checked) {
+                            const i = finalWp.indexOf('<!-- wp:post-date');
+                            if (i < 0) throw new Error('blocco post-date non trovato: disclaimer non inserito');
+                            finalWp = finalWp.slice(0, i) + DISCLAIMER + '\n\n' + finalWp.slice(i);
+                        }
+
                         outputText.value = finalWp;
                         updateStats(outputText, outputStats);
 
@@ -822,6 +833,13 @@
 
                 statusMessage.textContent = 'File scaricato con successo!';
                 statusMessage.className = 'status success';
+            });
+
+            // Copia review: attiva il disclaimer, riconverte e copia
+            copyReviewBtn.addEventListener('click', function() {
+                useDisclaimer.checked = true;
+                convertBtn.click();
+                if (!copyBtn.disabled) copyBtn.click();
             });
 
             // Copia negli appunti

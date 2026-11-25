@@ -449,7 +449,7 @@ DEFAULT_TEMPLATE = """[intro]
 <p>[mi_piace]</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-date {"textAlign":"right"} /-->
+<!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}},"style":{"typography":{"textAlign":"right"}}} /-->
 <!-- fino a qui -->"""
 
 
